@@ -44,3 +44,10 @@ This file documents the development of my game made for Bashed (a Hack Club ysws
 ### Added
  - Added the introduction for another new character(Sera)
  - Almost finished the end of chapter 1 for another one of the player's choices
+
+## 28 November 2026
+
+### Added
+ - Finished the end of chapter 1 for the whole player's choice: "1. A narrow passage that leads deeper into the cavern."
+ - Added Sera's trust system
+ - Formatted my code so that responding to Mira leads to the same event happening and only changes her trust
