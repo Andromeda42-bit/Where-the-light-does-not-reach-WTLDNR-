@@ -7,6 +7,7 @@ $thirst = 30
 # Character trust
 $MiraTrust = 25
 $EliasTrust = 50
+$SeraTrust = 60
 
 #Limits
 if ($MiraTrust -gt 100)
@@ -18,6 +19,11 @@ if ($EliasTrust -gt 100)
  {$EliasTrust = 100}
 if ($EliasTrust -lt 0)
  {$EliasTrust = 0}
+
+if ($SeraTrust -gt 100)
+ {$SeraTrust = 100}
+if($SeraTrust -lt 0)
+ {$SeraTrust = 0}
 
 function ShowPlayerStats 
 {write-host "Health:" $health
@@ -203,7 +209,7 @@ while ($dchoice -ne "1" -and $dchoice -ne "2")
   
 if($dchoice -eq "1")
 {write-host "Her expression immediately.
-'You don't know where ypu are?' She asks while beginning to approach you.
+'You don't know where you are?' She asks while beginning to approach you.
 'Are you hurt? HAve you been wandering through here alone?'
 You stay silent, unsure of how to answer.
 'Well, you certainly shouldn't be out here by yourself. Come. I'll takke you somwhere safer.'"}
@@ -212,7 +218,8 @@ eleseif ($dchoice -eq "2")
 {write-host "The woman thinks for a moment.
 'I see... well, in my eyes, you look pretty lost while wandering around here.'
 She looks around. 'I wouldn't recommend wandering around here alone while not knowing where you're going.'
-She gathers her supplies and gets up. 'I'm heading back to the settlement. If you want, you can accompany me.'"}
+She gathers her supplies and gets up. 'Did you hear the warning bell? You shouldn't wander around here, especially right now.
+I'm heading back to the settlement. If you want, you can accompany me.'"}
 
 write-host "You two begin to walk back in the direction you came from.
 Eventually, the woman speaks up. 'You must have a lot of questions. Most newcomers do.'
@@ -224,7 +231,22 @@ She notices the curiosity in your eyes. She stays quiet again, longer this time.
 read-host "Press Enter to continue..."
 write-host "Slowly, the passage begins to widen. The air starts feeling warmer. And you notice something.
 Light. Not just one. But hundreds. Hundreds of them shining somwhere in the distance.
-You slow down and you look around you. Your eyes widen."}}
+You slow down and you look around you. Your eyes widen.
+The walls of the cavern had hunnderds of small, wooden houses. 
+Giant, narrow bridges stretched between the walls.
+The light that you saw from the distance were coming from the houses, as well as from the lanterns hanging from ropes.
+If you would narrow your eyes, you would see people.
+Actual people. Just going about their daily lives. As if this was normal. As if they were still above ground."
+read-host "Press Enter to continue..."
+write-host "You follow Sera to the entrance. Two guards were standing there.
+Sera smiles at the two guards. They smile back. 'Sera. You're back.'
+Their eyes land on you. 'And who's this? I don't think i've seen this person around here before.'
+Sera nods, 'Yes, they're a newcomer. $name is their name. You should see if their name is on the list.'
+One of the guards quickly leaves and comes back after a few minutes.
+'I've checked and their name is indeed on the list. You can wait here, $name, until Rowan comes. 
+He will help you get settled in.'
+Sera looks at you with a smile. 'Alright, young one, i have to get going. You're always welcome to pay me a visit.
+My cottage is right at the end of the settlement.'"}}
 
 elseif ($dchoice -eq "2")
  {write-host "She glances at you suspiciously. 'And why do you care? Don't you know the rules here?
