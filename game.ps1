@@ -113,7 +113,16 @@ She hides the map in her bag and begins walking away.
 After a few steps, she turns back.
 'The bell... It means danger. That's all i can say...'
 As those words leave her mouth, her body was already turned away from you.
-The girl scutteled away, before you could say anything."
+The girl scutteled away, before you could say anything."}
+
+elseif ($dchoice -eq "2")
+ {write-host "She glances at you suspiciously. 'And why do you care? Don't you know the rules here?
+In this place, everybody minds their own buisness.'"
+$MiraTrust -= 5
+write-host "The girl is a little suspicius of you. Her trust: $MiraTrust/100"}
+write-host "Suddenly, a bell ringing could be heard. The girl's face immediately hardens.
+'I have to go.' She says coldly before turning away from you, walking away in fast, hurried steps."}
+
 write-host "You are left in the dark passage alone. You look around.
 ...
 There was a deafening silence. Your hands squeeze together.
@@ -171,6 +180,7 @@ The guard lets out a relieved breath. 'I will call Rowan...'
 $MiraTrust += 10
 write-host "Mira seems to trust you a little more. Her trust: $MiraTrust/100"}
 
+#Meet sera
 elseif ($pathchoice -eq "2")
 {write-host "You watch the girl dissapear into the darkness, the light of her lantern getting dimmer and dimmer..
 Eventually, you turn the other way. Perhaps following a stranger wasn't exactly the brightest idea.
@@ -180,8 +190,8 @@ With the occassional dripping of water, you also hear... voices.
 Voices? Here?
 You slow down and looks around.
 Someone is here..."
-read-host "Press Enter to continue...
-You slowly follow the source of the voices.
+read-host "Press Enter to continue..."
+write-host "You slowly follow the source of the voices.
 A narrow opening leads deeper into the underground.
 You start noticing a faint light coming from afar.
 Then, you notice its source. A small cottage on the side of the cavern.
@@ -246,15 +256,8 @@ One of the guards quickly leaves and comes back after a few minutes.
 'I've checked and their name is indeed on the list. You can wait here, $name, until Rowan comes. 
 He will help you get settled in.'
 Sera looks at you with a smile. 'Alright, young one, i have to get going. You're always welcome to pay me a visit.
-My cottage is right at the end of the settlement.'"}}
+My cottage is right at the end of the settlement.'"}
 
-elseif ($dchoice -eq "2")
- {write-host "She glances at you suspiciously. 'And why do you care? Don't you know the rules here?
-In this place, everybody minds their own buisness.'"
-$MiraTrust -= 5
-write-host "The girl is a little suspicius of you. Her trust: $MiraTrust/100"}
-write-host "Suddenly, a bell ringing could be heard. The girl's face immediately hardens.
-'I have to go.' She says coldly before turning away from you, walking away in fast, hurried steps."}
 
 #ELIAS
 
