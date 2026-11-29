@@ -256,7 +256,9 @@ One of the guards quickly leaves and comes back after a few minutes.
 'I've checked and their name is indeed on the list. You can wait here, $name, until Rowan comes. 
 He will help you get settled in.'
 Sera looks at you with a smile. 'Alright, young one, i have to get going. You're always welcome to pay me a visit.
-My cottage is right at the end of the settlement.'"}
+My cottage is right at the end of the settlement.'"
+$SeraTrust += 10
+write-host "Sera seems to trust you a little more: $SeraTrust\100"}
 
 
 #ELIAS
@@ -297,10 +299,36 @@ $EliasTrust += 5
 write-host "Elias seems to trust you a little more. 
 Elias' trust: $EliasTrust/100"
 read-host "Press Enter to continue..."
-write-host "Suddenly, a bell could be heard ringing from a distance.
+write-host "Suddenly, a bell could be heard ringing from a distance. One time. Then two times. Then three.
 Everybody in the group becomes a little uneasy.
 Elias turns to you, trying to not appear panicked himself.
-'Alright, let's pick up the pace and get moving.'"}
+'That's... unusual.'
+One of the people in the group speaks up. 'You don't think it's happening again, right?'
+'I don't know...'Elias stays quiet for a moment. 'Alright, let's pick up the pace and get moving.'
+As the group starts moving, you finally get the confidence to ask a question.
+'The bell? What does it mean?'
+Elias hesitates. 'Around these parts, one toll signifies the end of the working day, 
+two tolls mean teh closing of the settlement gates and three tolls signal an emergency.'
+The man sighs and says. 'It's been happening more frequently now.' 
+Then, quieter, he adds. 'If only the officials would actually taken action. Maybe things would've been different now.'"
+read-host "Press Enter to continue..."
+write-host "As you continue walking, the passage slowly opens into an enourmous cavern.
+Your pace slows down.
+There are buildings everywhere. Many are carved directly into the stone walls.
+Narrow bridges connect them together and hundreds of laterns illuminate the streets.
+In the distance, you see people. A lot of people. Just going on about their daily lives.
+Your thoughts are interrupted when the group approaches the gates.
+'Elias.' One of the guards calls out to him. 'You're late. Again.'
+'We had a slight detour.' Elias' gaze shifts to you.
+'And this is...?' The guard questions.
+'A newcomer. I found them along the passage.'
+The guard looks at you for a moment. 'Another one?'
+Elias rolls his eyes. 'Why do you always say that when it's me bringing newcomers?'
+The guard quickly changes the subject and looks at you intead. 'Alright, what's your name? I'll see if you're on the list.'
+The guard comes back after a few minutes. 'I found you on the list of newcomers. Stay here while Rowan arrives.'
+'Rowan is the one responsible for getting newcomers settled in. He's an amazing guy. You'll like him.'
+Elias says with a smile before walking away with his group."}
+
 elseif ($dchoice -eq "2")
  {write-host "The man looks around cautiously, then shakess his head.
 'This... is not the best place to talk. Let's just... move.'
@@ -308,10 +336,36 @@ He starts walking, then looks at you again.
 'Come on.' He says before looking back towards the faint light once more, then continuing to walk wih a faster pace."
 $EliasTrust -= 5
 write-host "Elias is a little suspicious of you. 
-Elias' trust: $EliasTrust/100"}
+Elias' trust: $EliasTrust/100"
 read-host "Press Enter to continue..."
 write-host "You flollow him and his group. 
 As all of you move, the ginger looks at you with a small smile.
 'My name is Elias, by the way. I'm the guide around these parts.'
-As you and the group walked, the loud toll of a bell could be heard.
-Elias takes a deep breath. 'Perfect. We'll arive just in time.'"}
+As you and the group walked, three loud tolls of a bell could be heard.
+Elias takes a deep breath. 'Perfect. We'll arive just in time.'
+'What was that?' You ask.
+'Well...' Elias looks around hesitantly.
+'Basically, three tolls of a bell means danger, while two tolls just means that the gates are closing, and one toll marks the end of the day.
+Most of the time, the danger are either barbaric attacks or other creatures. Luckily, they never manage to invade the settlement itself.
+But we still have to be careful, especially when walking around passages like this one.'"
+read-host "Press enter to continue..."
+write-host "Soon, you begin seeing hundreds of lights up ahead.
+As you get closer, teh passage widens and a wide cavern reveals itself.
+You see hundreds of houses built into the walls of the cavern. Giant, long bridges were connecting different levels together.
+Hundres of small lanterns are illuminating the streets were different people walked, just going about their lives.
+You looks around in amazement.
+Slowly, the group aproaches the gates, where two guards were standing.
+'Elias, you arrived earlier than usual today. Most of the time, you arrive after 10 minutes of the bell tolling,
+today, you arrived after 6 minutes.'
+Elias sighs, annoyed. 'Don't even start...'
+THe guards gaze scans through the group, then stops at you.
+'And who's this?' The guard asks.
+'A newcomer we found onmy way back.'
+'Another one? I thought your job was collecting recources not bringing newcomers here.'
+Elias looks at the guard with a dissaproving expression. 'Can't you sound at least somewhat welcoming?'
+The guards shakes his head. 'Fine, fine.' He looks back at you.
+'Tell me your name, i'll search you on the list of newcomers.'
+AFter you tell him your name, the guard leaves and comes back after a few minutes.
+'I found you one the list. Stay here while Rowan arrives to help you get settled in.'
+Elias gives you a smile. 'Rowan is the one responsible for newcomers. He's a nice guy.'
+He says before walking away with his group."}}
