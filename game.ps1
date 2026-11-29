@@ -121,7 +121,7 @@ In this place, everybody minds their own buisness.'"
 $MiraTrust -= 5
 write-host "The girl is a little suspicius of you. Her trust: $MiraTrust/100"}
 write-host "Suddenly, a bell ringing could be heard. The girl's face immediately hardens.
-'I have to go.' She says coldly before turning away from you, walking away in fast, hurried steps."}
+'I have to go.' She says coldly before turning away from you, walking away in fast, hurried steps."
 
 write-host "You are left in the dark passage alone. You look around.
 ...
@@ -133,15 +133,15 @@ Your survival instincts kick in. You decide to:
 
 2. Wander deeper into the passage. The girl didn't look welcoming either way..."
 
-$pathchoice = ""
-while ($pathchoice -ne "1" -and $pathchoice -ne "2")
- {$pathchoice = read-host "You decide that"
- if ($pathchoice -ne "1" -and $pathchoice -ne "2") 
+$followchoice = ""
+while ($followchoice -ne "1" -and $followchoice -ne "2")
+ {$followchoice = read-host "You decide that"
+ if ($followchoice -ne "1" -and $followchoice -ne "2") 
  {write-host "Hmm.. maybe you should think it over."}}
 
 # TO THE SETTELMENT
 
-if($pathchoice -eq "1")
+if($followchoice -eq "1")
  {write-host "After some hesitation, you start quietly walking after the girl, 
 following the light of her lantern.
 You try to keep your footsteps light, thus, you can only hear your own breathing.
@@ -181,7 +181,7 @@ $MiraTrust += 10
 write-host "Mira seems to trust you a little more. Her trust: $MiraTrust/100"}
 
 #Meet sera
-elseif ($pathchoice -eq "2")
+elseif ($followchoice -eq "2")
 {write-host "You watch the girl dissapear into the darkness, the light of her lantern getting dimmer and dimmer..
 Eventually, you turn the other way. Perhaps following a stranger wasn't exactly the brightest idea.
 You continue walking down the passage.
@@ -224,7 +224,7 @@ if($dchoice -eq "1")
 You stay silent, unsure of how to answer.
 'Well, you certainly shouldn't be out here by yourself. Come. I'll takke you somwhere safer.'"}
 
-eleseif ($dchoice -eq "2")
+elseif ($dchoice -eq "2")
 {write-host "The woman thinks for a moment.
 'I see... well, in my eyes, you look pretty lost while wandering around here.'
 She looks around. 'I wouldn't recommend wandering around here alone while not knowing where you're going.'
@@ -258,7 +258,7 @@ He will help you get settled in.'
 Sera looks at you with a smile. 'Alright, young one, i have to get going. You're always welcome to pay me a visit.
 My cottage is right at the end of the settlement.'"
 $SeraTrust += 10
-write-host "Sera seems to trust you a little more: $SeraTrust\100"}
+write-host "Sera seems to trust you a little more: $SeraTrust\100"}}
 
 
 #ELIAS
@@ -369,3 +369,10 @@ AFter you tell him your name, the guard leaves and comes back after a few minute
 'I found you one the list. Stay here while Rowan arrives to help you get settled in.'
 Elias gives you a smile. 'Rowan is the one responsible for newcomers. He's a nice guy.'
 He says before walking away with his group."}}
+
+
+write-host "--------------------------------------------------
+                          CHAPTER 2
+            --------------------------------------------------"
+
+write-host ""
