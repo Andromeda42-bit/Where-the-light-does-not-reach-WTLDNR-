@@ -51,3 +51,10 @@ This file documents the development of my game made for Bashed (a Hack Club ysws
  - Finished the end of chapter 1 for the whole player's choice: "1. A narrow passage that leads deeper into the cavern."
  - Added Sera's trust system
  - Formatted my code so that responding to Mira leads to the same event happening and only changes her trust
+
+## 29 November 2026
+
+### Added
+ - Finished the end of Chapter 1 for every player's choice
+ - Fixed the bug that happened when the player initially choses the second option: 2. A faint light coming from behind some giant rock formation. and the option now leads the player to Elias and not Mira like the first option
+ - Started Chapter 2 and introduced Rowan
