@@ -373,6 +373,93 @@ He says before walking away with his group."}}
 
 write-host "--------------------------------------------------
                           CHAPTER 2
-            --------------------------------------------------"
+--------------------------------------------------"
 
-write-host ""
+write-host "You wait by the settlement's gates.
+Soon, a young man approaches you, carrying a small notebook tucked beneath his arm.
+He appears to be pretty young, probably still in his teen years.
+His expression changes into a welcoming smile once he notices you."
+
+if ($pathchoice -eq "2")
+ {write-host "Oh! You must be $name. It seems like Elias brings a newcomer every other day."}
+
+elseif ($followchoice -eq "2") 
+{write-host "Oh! You must be $name. I met Sera on the way here and she told me she found you wandering alone."}
+
+elseif ($followchoice -eq "1")
+{write-host "Oh! You must be $name. It's unusual for Mira to bring someone back with her."}
+
+write-host "Anyways. Wlcome to Haven!
+I'm Rowan and i'm the one responsible with showing newcomers around and getting them settled in.
+Before we proceed, i know you probably have a lot of questions. 
+Don't miss the chance! You can ask anything you want about the settlement now."
+
+write-host "You think of what you could ask:
+
+1. What exactly is this place?
+
+2. Will i be living here forever?
+
+3. Is there a way out?"
+
+$qchoice = ""
+while ($qchoice -ne "1" -and $qchoice -ne "2" -and $qchoice -ne "3")
+{$qchoice = read-host "What do you choose?"
+ if ($qchoice -ne "1" -and $qchoice -ne "2" -and $qchoice -ne "3")
+ {write-host "Hmm... Maybe you should think it over..."}}
+
+if ($qchoice -eq "1")
+{write-host "'This place... How do i explain it? It's a place... where people live, and work, just like any other place.
+It has shops, publics spaces, all those kinds of stuff people have above.
+The only difference, is that it's underground. You're probably here from above, no? Sent here to work?
+No? You don't remeber? That's weird...'"}
+
+elseif ($qchoice -eq "2")
+{write-host "'Technically, yes? Well... i don't know, maybe you'll move to a different settlement someday.
+I heard that some poeple were sent here to work, others were exiled here, others hated living above.
+What about you? 
+Hm? You don't remember? That's strange.'"}
+
+elseif ($qchoice -eq "3")
+{write-host "'A way out? You ask funny questions, my friend.
+There is no way out. Everybody who comes to the underground, is trapped here forvever.'
+Rowan realises how grim his response sounds.
+'Well... so what if there's no way out? I think it's pretty dope to live here in Haven.'"}
+
+write-host "Alright, what are we waiting for? Let's start the tour.
+
+Rowan doesn't begin moving immediately. First, he points to the gates.
+'That is the only way in and out of Haven. Most normal folk don't ever walk outside of Haven because it's far too dangerous.
+So don't expect to walk out of here easily. There are strict rules about who enters and who doesn't.
+Practically the only people that can leave are healers, guards, different resource collectors and some merchants.'"
+read-host "Press Enter to continue"
+write-host "Rowan leads you deeper into the settlement.
+'So, this is the marketplace. This is basically where inhabitants trade food, tools, clothing, materials and so on.'
+'Oh hello, Dianne!' He waves at a vendor. 'I hope your sales are going well!'
+He then turns to you. 'That's Dianne. She was also a newcomer here 1 year ago. And look how well she settled!'
+'ANyways, back to our subject...
+Our regional currency, which includes Haven and a few other settlements in the area, are called Cinders.
+But don't panic, trading is fairly common too.'
+
+You think of a question:
+
+1. How do i earn Cinders?
+
+2. What are the best shops around here?"
+
+$q2choice = ""
+while ($q2choice -ne "1" -and $q2choice -ne "2")
+{$q2choice = read-host "What do you choose?"
+ if ($q2choice -ne "1" -and $q2choice -ne "2")
+ {write-host "Hmm... maybe you should think it over..."}}
+
+if ($q2choice -eq "1")
+{write-host "'Well, you earn Cinders by doing errands for different people, selling goods of your own.
+I recommend running errands. There are a bunch of poeple looking for help that would be happy to pay you.
+If you're ever in search for some errands, make sure to visit the Notice board in the main square.'"}
+
+elseif ($q2choice -eq "2")
+{write-host "The best shops? Depends on what you're looking for, really. But there are a few places i recommend.
+First, there's Marlow's Supplies. He sells just about anything useful for daily life and his goods are reliable.
+Then, there is The root cellar. They sell preserved food, dried mushrooms and other goodies.
+You'll thanks yourself later for keeping some of their food around."}
