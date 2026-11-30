@@ -58,3 +58,10 @@ This file documents the development of my game made for Bashed (a Hack Club ysws
  - Finished the end of Chapter 1 for every player's choice
  - Fixed the bug that happened when the player initially choses the second option: 2. A faint light coming from behind some giant rock formation. and the option now leads the player to Elias and not Mira like the first option
  - Started Chapter 2 and introduced Rowan
+
+## 30 November 2026
+
+### Added
+ - Finished Chapter 2
+ - Started working on the core gameplay loop which involves progressing through days living in the settlement by choosing different stufff to do
+ - Added the core loop which involves looping days until a certain day and that's when the main story will continue
