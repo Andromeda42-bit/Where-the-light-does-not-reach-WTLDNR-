@@ -6,8 +6,9 @@ $thirst = 30
 
 # Character trust
 $MiraTrust = 25
-$EliasTrust = 50
-$SeraTrust = 60
+$EliasTrust = 40
+$SeraTrust = 50
+$RowanTrust = 60
 
 #Limits
 if ($MiraTrust -gt 100)
@@ -24,6 +25,11 @@ if ($SeraTrust -gt 100)
  {$SeraTrust = 100}
 if($SeraTrust -lt 0)
  {$SeraTrust = 0}
+
+if ($RowanTrust -gt 100)
+ {$RowanTrust = 100}
+if ($RowanTrust -lt 0)
+ {$RowanTrust = 0}
 
 function ShowPlayerStats 
 {write-host "Health:" $health
@@ -462,4 +468,78 @@ elseif ($q2choice -eq "2")
 {write-host "The best shops? Depends on what you're looking for, really. But there are a few places i recommend.
 First, there's Marlow's Supplies. He sells just about anything useful for daily life and his goods are reliable.
 Then, there is The root cellar. They sell preserved food, dried mushrooms and other goodies.
-You'll thanks yourself later for keeping some of their food around."}
+You'll thank yourself later for keeping some of their food around."}
+
+Write-Host "You continue walking until you reach a wide corridor full of small, wooden houses.
+Some houses had gardens, while others had small balconies.
+'This is the residential district. It's where most people live.' Rowan begins.
+'Some inhabitants have their own rooms, others share.'
+He checks his list. 'You'll be staying in one of the smaller rooms near the eastern corridor.
+It's a modest but a pretty nice place. It also has it's own small garden. 
+I'll lead you there now, though we will still have a few places to visit after this one.'
+Rowan leads you through a quieter section of the district, stopping in front of a modest little house built against a cavern's wall.
+'Here we are' He says as he opens the door.
+Inside, the room is simple but well kept. Against a wall rests a small bed, covered with a think blanket.
+Near the bed, a small, wooden desk sits underneath a lantern.
+A small chest stands near the bed, for personal belongings.
+Somewhere beyond the walls, you can hear Haven's inhabitants going about their evening.
+'Do you like it?' Rowan asks.
+
+You think:
+1. Yes
+2. No"
+
+$q3choice = ""
+while ($q3choice -ne "1" -and $q3choice -ne "2")
+ {$q3choice = read-host "What do you choose?"
+ if ($q3choice -ne "1" -and $q3choice -ne "2")
+ {write-host "Hmm... maybe you should think it over..."}}
+
+if ($q3choice -eq "1")
+{write-host "Rowan's face lights up. 'That's great to hear! I'm sure you'll like it in here.'"
+$RowanTrust += 5
+write-host "Rowan seems to trust you a little more. His trust: $RowanTrust/100"}
+
+elseif ($q3choice -eq "2")
+{write-host "Oh... well... I don't know in what kind of houses you lived in before, 
+but a little house like this is pretty good for Heaven's standards."
+$RowanTrust += 5
+write-host "Rowan seems a little displeased. His trust: $RowanTrust/100"}
+
+write-host "Alright! Let's move formard. I still have two more locations to show you.
+You start moving again. Rowan leads you all the way to the end of the settlement.
+There, a small cabit was located.
+'That's the infirmary. A really important place if you want to buy any type of medicine or potions.'"
+
+if ($followchoice -eq "2")
+{write-host "Sera is in charge of the infirmary. 
+Since you two already met, i think she would be happy to have you pay her a visit one day."}
+
+else {write-host "The one in charge of the infirmary is a healer named Sera.
+She's probably one of the busiest people in Haven. 
+If you need treatment or just want to buy something, she will be more than happy if you visit."}
+
+write-host "But, i have to mention the fact that she also runs another infirmary outside of Haven, 
+so she won't always be available here in the settlement."
+
+read-host "Press Enter to continue"
+
+write-host "Then, Rowan leads you little more to the west of Sera's infirmary. 
+A narrow pathway slowly opens up into another large cavern.
+'This is the gathering grounds.' He explains. 'Most of Haven's resources ccome from here.'
+The cavern is filled with small cultivation spots, where clusteres of glowing mushrooms grow beneath the dim light of the cave.
+Nearby, some people sort through baskets and bags of gathered herbs, mushrooms and minerals.
+Further ahead, there where a few workstations where people repaired tools, melted metals and organised resources.
+'Most of Haven's population works here. They come here to mine, or harvest crops.'
+Rowan turns to you. 'Once you settle in, i think you'll come here often. It's a good place to earn Cinders.'"
+
+read-host "Press Enter to continue"
+
+write-host "Rowan leads you back to your house.
+'And that concludes the end of the tour. I hope you have a great time here in Haven.
+If you have any questions, you can always come by the Administration Hall.'
+
+-------------------------------------------------------------------------
+                              END OF DAY 0
+-------------------------------------------------------------------------"
+
