@@ -3,6 +3,11 @@ $health = 100
 $energy = 80
 $hunger = 20
 $thirst = 30
+$Cinders = 20
+
+# for the days
+$day = 1
+$actleft = 2
 
 # Character trust
 $MiraTrust = 25
@@ -31,11 +36,35 @@ if ($RowanTrust -gt 100)
 if ($RowanTrust -lt 0)
  {$RowanTrust = 0}
 
+ function checkstats
+{
+if ($health -gt 100)
+ {$health = 100}
+if($health -lt 0)
+ {$health = 0}
+
+if ($energy -gt 100)
+ {$energy = 100}
+if($energy -lt 0)
+ {$energy = 0}
+
+if ($hunger -gt 100)
+ {$hunger = 100}
+if($hunger -lt 0)
+ {$hunger = 0}
+
+if ($thirst -gt 100)
+ {$thirst = 100}
+if($thirst -lt 0)
+ {$thirst = 0}}
+
 function ShowPlayerStats 
-{write-host "Health:" $health
+{write-host "Day:" $day
+write-host "Health:" $health
 write-host "Energy:" $energy
 write-host "Hunger:" $hunger
-write-host "Thirst:" $thirst}
+write-host "Thirst:" $thirst
+write-host "Cinders:" $Cinders}
 
 
 Write-Host "Where the sun does not reach (WTSDNR)"
@@ -62,8 +91,7 @@ write-host "
 ------------------------------------------------
 Chapter 1
 ------------------------------------------------"
-ShowPlayerStats
-write-host "----------------------------------------------"
+
 write-host "You decide it's time to move..."
 write-host "In the distance, you notice two things.
 
@@ -543,3 +571,56 @@ If you have any questions, you can always come by the Administration Hall.'
                               END OF DAY 0
 -------------------------------------------------------------------------"
 
+#The gameplay loop finalyyyy
+while ($day -le 6)
+{$actleft = 2
+write-host "
+-------------------------------------------------------------------
+                         Day $day
+-------------------------------------------------------------------"
+ShowPlayerStats
+while ($actleft -gt 0)
+{
+write-host "Activities remaining: $actleft
+What would you like to do?
+1. Gather resources (energy - 30, hunger +20, thirst +10)
+2. EXplore the settlement (energy -10, hunger +5, thirst +5)
+3. Socialize (energy -15, hunger +5, thirst +5)
+4. Rest and eat(energy +20, hunger -20, thirst -15)"
+
+$actchoice = Read-Host "What would you like to do?"
+
+if ($actchoice -eq "1")
+{write-host "You spend some time gathering resources."
+$energy -= 30
+$hunger +=20
+$thirst += 10
+ShowPlayerStats
+$actleft--}
+elseif ($actchoice -eq "2")
+{write-host "You chose to wander through the marketplace today. You met some nice vendors."
+$energy -=10
+$hunger +=5
+$thirst += 5
+ShowPlayerStats
+$actleft--}
+elseif ($actchoice -eq "3")
+{write-host "You meet your neighbours today. Anna and Reuel. They seemed nice."
+$energy -= 15
+$hunger +=5
+$thirst +=5
+ShowPlayerStats
+$actleft--}
+elseif ($actchoice -eq "4")
+{write-host "You spend some time resting."
+$energy += 20
+$hunger -=20
+$thirst -= 15
+ShowPlayerStats
+$actleft--}
+else 
+{ write-host "You don't do anything all day."}
+checkstats
+write-host "-------------------------------------------------------"}
+$day++
+}
