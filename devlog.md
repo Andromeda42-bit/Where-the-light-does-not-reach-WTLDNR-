@@ -65,3 +65,9 @@ This file documents the development of my game made for Bashed (a Hack Club ysws
  - Finished Chapter 2
  - Started working on the core gameplay loop which involves progressing through days living in the settlement by choosing different stufff to do
  - Added the core loop which involves looping days until a certain day and that's when the main story will continue
+
+## 1 December 2026
+
+### Added
+ - Added specific daily encounters
+ - Polished the functions and the overall gameplay
