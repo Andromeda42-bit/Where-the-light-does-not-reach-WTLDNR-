@@ -38,25 +38,25 @@ if ($RowanTrust -lt 0)
 
  function checkstats
 {
-if ($health -gt 100)
+if ($script:health -gt 100)
  {$health = 100}
-if($health -lt 0)
+if($script:health -lt 0)
  {$health = 0}
 
 if ($energy -gt 100)
- {$energy = 100}
+ {$script:energy = 100}
 if($energy -lt 0)
- {$energy = 0}
+ {$script:energy = 0}
 
 if ($hunger -gt 100)
- {$hunger = 100}
+ {$script:hunger = 100}
 if($hunger -lt 0)
- {$hunger = 0}
+ {$script:hunger = 0}
 
 if ($thirst -gt 100)
- {$thirst = 100}
+ {$script:thirst = 100}
 if($thirst -lt 0)
- {$thirst = 0}}
+ {$script:thirst = 0}}
 
 function ShowPlayerStats 
 {write-host "Day:" $day
@@ -573,7 +573,7 @@ If you have any questions, you can always come by the Administration Hall.'
 
 #The gameplay loop finalyyyy
 while ($day -le 6)
-{$actleft = 2
+{$actleft = 1
 write-host "
 -------------------------------------------------------------------
                          Day $day
@@ -583,7 +583,7 @@ while ($actleft -gt 0)
 {
 write-host "Activities remaining: $actleft
 What would you like to do?
-1. Gather resources (energy - 30, hunger +20, thirst +10)
+1. Gather resources (energy - 30, hunger +20, thirst +10, Cinders +15)
 2. EXplore the settlement (energy -10, hunger +5, thirst +5)
 3. Socialize (energy -15, hunger +5, thirst +5)
 4. Rest and eat(energy +20, hunger -20, thirst -15)"
@@ -595,32 +595,127 @@ if ($actchoice -eq "1")
 $energy -= 30
 $hunger +=20
 $thirst += 10
-ShowPlayerStats
+$Cinders +=15
 $actleft--}
 elseif ($actchoice -eq "2")
 {write-host "You chose to wander through the marketplace today. You met some nice vendors."
 $energy -=10
 $hunger +=5
 $thirst += 5
-ShowPlayerStats
 $actleft--}
 elseif ($actchoice -eq "3")
 {write-host "You meet your neighbours today. Anna and Reuel. They seemed nice."
 $energy -= 15
 $hunger +=5
 $thirst +=5
-ShowPlayerStats
 $actleft--}
 elseif ($actchoice -eq "4")
 {write-host "You spend some time resting."
 $energy += 20
 $hunger -=20
 $thirst -= 15
-ShowPlayerStats
 $actleft--}
 else 
-{ write-host "You don't do anything all day."}
+{ write-host "Hmm... Maybe you should think it over..."}
 checkstats
+ShowPlayerStats
 write-host "-------------------------------------------------------"}
+
+switch ($day)
+{ 1 {write-host "Today, you visit Sera. She is really happy to see you.
+She introduces you to the shop, then asks if you would be willing to run an errand for her.
+
+Do you accept?
+1. Yes (-15 energy, +50 Cinders)
+2. No (stats don't change)"
+$echoice = ""
+while ($echoice -ne "1" -and $echoice -ne "2")
+{$echoice = read-host "You choose"
+if ($echoice -ne "1" -and $echoice -ne "2")
+{write-host "Hmm... Maybe you should think it over..."}}
+if ($echoice -eq "1")
+{write-host "You accept her offer. You gather herbs for 1 hour. 
+Sera was so proud of your work that she offered you a nice, hot meal. Your hunger and thirst are back to normal."
+$SeraTrust +=5
+$energy -=15
+$Cinders += 50
+write-host "Sera seems to trust you a little more. Her trust: $SeraTrust/100"}
+elseif ($echoice -eq "2")
+{write-host "Sera offers you an understanding smile. You leave."
+$SeraTrust-=5
+write-host "Sera seems to trust you a little less. $SeraTrust/100"}}
+
+2 { if ($pathchoice -eq "2")
+{write-host "Today, Elias asks you if you could visit the marketplace with him. You two catch up and he invites you to a meal.
+ Do you accept?
+ 1. Yes (-15 hunger, -15 thirst)
+ 2. No (stats don't change)"
+$e2choice = ""
+while ($e2choice -ne "1" -and $e2choice -ne "2")
+{$e2choice = read-host "You choose"
+if ($e2choice -ne "1" -and $e2choice -ne "2")
+{write-host "Hmm... maybe you should think it over..."}}
+if ($e2choice -eq "1")
+{write-host "You, Elias and a few other people from his group have a nice dinner.
+You get to experience Haven's cuisine."
+$EliasTrust+=7
+write-host "Elias seems to trust you a little more. His trust:$EliasTrust/100"
+$hunger -=15
+$thirst -=15
+checkstats
+ShowPlayerStats}
+elseif ($e2choice -eq "2")
+{write-host "You refuse politely and head home."
+$EliasTrust-=5
+write-host "Elias seems to trust you a little less. His trust: $EliasTrust/100"}}
+else {write-host "Today, you meet a nice guy. He introduces himself as Elias, a guide.
+He happilly shows you around Haven when he hears you are new."}}
+3 {write-host "Today, you decided to investigate the strange tunnel near your house."
+if ($followchoice -eq "1")
+{write-host "You meet Mira, who was also scouting the area."
+write-host "What do you decide to do?
+1. Ask her about the tunnel
+2. Continue exploring alone"
+$e3choice = ""
+while($e3choice -ne "1" -and $e3choice -ne "2")
+{$e3choice = read-host "You choose"
+If($e3choice -ne "1" -and $e3choice -ne "2")
+{write-host "Hmmm... Maybe you should think it over."}}
+if($e3choice -eq "1")
+{write-host "Mira relunctantly agrees to tell you, because she remembers you from a few days before. 
+You two talk for a while."
+$MiraTrust +=5
+write-host "Mira seems to trust you a little more. Her trust: $miraTrust/100"}
+if ($e3choice -eq "2")
+{write-host "You necide to wander trough the tunnel alone. You hear some noises and leave soon."}}
+else {write-host "You meet a girl who was also scouting the area.
+What do you decide?
+1. Ask her what was she doing here
+2. Continue exploring alone."
+$e3choice = ""
+while($e3choice -ne "1" -and $e3choice -ne "2")
+{$e3choice = read-host "You choose"
+If($e3choice -ne "1" -and $e3choice -ne "2")
+{write-host "Hmmm... Maybe you should think it over."}}
+if($e3choice -eq "1")
+{write-host "The girl relunctantly introduces herself, after you tell her you're new here. Her name is Mira. 
+You two talk for a while."
+$MiraTrust +=5
+write-host "Mira seems to trust you a little more. Her trust: $miraTrust/100"}
+if ($e3choice -eq "2")
+{write-host "You necide to wander trough the tunnel alone. You hear some noises and leave soon."}}}
+4 {write-host "Today, nothing special happened."}
+5 {write-host "Today, nothing special happened."}}
+
+write-host "The day is over. You return home to get some rest."
+$energy +=30
+$hunger -=15
+$thirst -=15
+
+checkstats
+ShowPlayerStats
+if ($day -eq 6)
+{write-host "You recieved a weird letter today. You decide you will have to investigate."}
+write-host "You fall asleep."
 $day++
 }
