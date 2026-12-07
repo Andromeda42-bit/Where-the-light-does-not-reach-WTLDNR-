@@ -11,11 +11,14 @@ I deicided to make this game because i've had an idea for a game like this for a
 
 # Installation
 
-So to install it, you'll have to type a few command into the terminal. 
-FIrst is cloning my repository using this command: 
-git clone https://github.com/Andromeda42-bit/Where-the-light-does-not-reach-WTLDNR-.git
-AFterwards, enter this (the downloaded folder): cd Where-the-light-does-not-reach-WTLDNR-
-And then, start the game using this command: .\game.ps1
+So to install it, there are a few steps:
+1. Open microsoft powershell
+2. Navigate to a directory where you have permission to create folders, for example, use your downloads folder: `cd "$HOME\Downloads"` 
+3. Now, clone the repository: `git clone https://github.com/Andromeda42-bit/Where-the-light-does-not-reach-WTLDNR-.git`
+4. Afterwards, enter the downloads folder: `cd Where-the-light-does-not-reach-WTLDNR-`
+5. For the script to have permission to run, type this command to allow it to run in the current session: `Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned`
+(This is a temporary setting only for the current script and it doesn't affect your computer's security)
+6. Finally, start the game: `.\game.ps1`
 
 # Some screenshots :D
 
